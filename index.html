@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hilal Haekal Rahman · Portfolio ODP</title>
+    <!-- Font Awesome 6 (free) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Google Font: Inter (clean, modern) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      :root {
+        --deep-blue: #0a2a44; /* primary dark */
+        --medium-blue: #1e4a7a;
+        --brand-blue: #2a6d9c;
+        --accent-blue: #3b82f6;
+        --light-bg: #f0f9ff;
+        --soft-blue: #dbeafe;
+        --card-white: #ffffff;
+        --text-dark: #1e293b;
+        --text-light: #f8fafc;
+        --shadow: 0 20px 30px -10px rgba(0, 35, 80, 0.15);
+        --border-radius: 24px;
+      }
+
+      body {
+        background-color: var(--light-bg);
+        color: var(--text-dark);
+        line-height: 1.6;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      /* ===== ANIMATIONS & UTILITIES ===== */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* staggered delay for cards */
+      .delay-1 {
+        transition-delay: 0.1s;
+      }
+      .delay-2 {
+        transition-delay: 0.2s;
+      }
+      .delay-3 {
+        transition-delay: 0.3s;
+      }
+
+      /* ===== HEADER / NAV ===== */
+      header {
+        background: var(--deep-blue);
+        color: white;
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 20px rgba(0, 20, 50, 0.3);
+      }
+
+      .header-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .logo h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        background: linear-gradient(135deg, #b3d9ff, white);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: #e2f0ff;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+        border-bottom: 2px solid transparent;
+        padding-bottom: 4px;
+      }
+
+      .nav-links a:hover {
+        color: white;
+        border-bottom-color: var(--accent-blue);
+      }
+
+      /* ===== HERO SECTION ===== */
+      .hero {
+        background: linear-gradient(
+          145deg,
+          var(--deep-blue) 0%,
+          var(--medium-blue) 100%
+        );
+        color: white;
+        padding: 3rem 2rem 4rem;
+        border-bottom-left-radius: 4rem;
+        border-bottom-right-radius: 4rem;
+        margin-bottom: 3rem;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3rem;
+      }
+
+      .hero-content {
+        flex: 1 1 400px;
+      }
+
+      .hero-content h2 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+      }
+
+      .hero-content .highlight {
+        color: #ffdb8e;
+        border-bottom: 3px solid var(--accent-blue);
+        display: inline-block;
+      }
+
+      .typing {
+        font-size: 1.5rem;
+        margin-bottom: 1.2rem;
+        min-height: 3rem;
+        color: #c5e0ff;
+      }
+
+      .hero-desc {
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .contact-info a,
+      .contact-info span {
+        color: white;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.6rem 1.2rem;
+        border-radius: 40px;
+        backdrop-filter: blur(4px);
+        transition: 0.3s;
+        font-size: 0.95rem;
+      }
+
+      .contact-info a:hover {
+        background: var(--accent-blue);
+        transform: translateY(-3px);
+      }
+
+      .hero-avatar {
+        flex: 0 0 200px;
+        text-align: center;
+      }
+
+      .avatar-circle {
+        width: 300px;
+        height: 300px;
+        background: linear-gradient(145deg, #6ca5d0, var(--accent-blue));
+        border-radius: 50%;
+        border: 5px solid white;
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+        overflow: hidden; /* penting agar gambar tidak keluar lingkaran */
+      }
+
+      .avatar-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* memastikan gambar memenuhi lingkaran tanpa distorsi */
+        display: block;
+      }
+
+      /* ===== SECTIONS ===== */
+      .section {
+        max-width: 1300px;
+        margin: 5rem auto;
+        padding: 0 2rem;
+      }
+
+      .section-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--deep-blue);
+        margin-bottom: 2.5rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+        width: 70px;
+        height: 4px;
+        background: var(--accent-blue);
+        border-radius: 4px;
+      }
+
+      /* experience & organization cards */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+      }
+
+      .card {
+        background: var(--card-white);
+        padding: 1.8rem;
+        border-radius: var(--border-radius);
+        box-shadow: 0 8px 20px rgba(0, 40, 80, 0.08);
+        transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+        border: 1px solid rgba(59, 130, 246, 0.1);
+      }
+
+      .card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 25px 35px -8px rgba(20, 80, 150, 0.25);
+        border-color: var(--accent-blue);
+      }
+
+      .card h3 {
+        font-size: 1.4rem;
+        color: var(--medium-blue);
+        margin-bottom: 0.3rem;
+      }
+
+      .card .subtitle {
+        font-weight: 600;
+        color: var(--brand-blue);
+        margin-bottom: 0.5rem;
+      }
+
+      .card .date {
+        font-size: 0.9rem;
+        color: #5e6f8d;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .card ul {
+        list-style: none;
+      }
+
+      .card li {
+        margin-bottom: 0.7rem;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .card li i {
+        color: var(--accent-blue);
+        font-size: 1rem;
+        margin-top: 0.2rem;
+        min-width: 1.2rem;
+      }
+
+      /* education block */
+      .edu-card {
+        background: var(--card-white);
+        padding: 2rem;
+        border-radius: var(--border-radius);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        box-shadow: var(--shadow);
+      }
+
+      .edu-main {
+        flex: 2;
+      }
+
+      .edu-main h3 {
+        font-size: 1.8rem;
+        color: var(--deep-blue);
+      }
+
+      .edu-meta {
+        display: flex;
+        gap: 2rem;
+        margin: 1rem 0;
+        color: #2c3e5c;
+      }
+
+      .achievement-badge {
+        background: var(--soft-blue);
+        padding: 0.5rem 1rem;
+        border-radius: 40px;
+        font-weight: 600;
+        color: var(--deep-blue);
+        display: inline-block;
+        margin: 1rem 0;
+      }
+
+      .edu-desc {
+        margin-top: 1rem;
+        line-height: 1.8;
+      }
+
+      /* skills grid */
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+      }
+
+      .skill-category {
+        background: var(--card-white);
+        border-radius: var(--border-radius);
+        padding: 1.8rem;
+        box-shadow: 0 5px 15px rgba(0, 30, 70, 0.05);
+        transition: 0.3s;
+      }
+
+      .skill-category:hover {
+        box-shadow: 0 15px 30px rgba(30, 80, 150, 0.15);
+      }
+
+      .skill-category h4 {
+        color: var(--medium-blue);
+        margin-bottom: 1.5rem;
+        font-size: 1.4rem;
+        border-left: 6px solid var(--accent-blue);
+        padding-left: 1rem;
+      }
+
+      .skill-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .skill-tag {
+        background: var(--soft-blue);
+        color: var(--deep-blue);
+        padding: 0.4rem 1rem;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: 0.2s;
+      }
+
+      .skill-tag:hover {
+        background: var(--accent-blue);
+        color: white;
+        transform: scale(1.05);
+      }
+
+      .cert-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        padding: 0.6rem;
+        border-radius: 16px;
+        background: #f6faff;
+      }
+
+      .cert-item i {
+        color: var(--accent-blue);
+        font-size: 1.3rem;
+      }
+
+      /* footer */
+      footer {
+        background: var(--deep-blue);
+        color: #b0cbe0;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 4rem;
+        font-size: 0.95rem;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 800px) {
+        .header-container {
+          flex-direction: column;
+          gap: 0.8rem;
+        }
+        .nav-links {
+          gap: 1.2rem;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        .hero-container {
+          flex-direction: column-reverse;
+          text-align: center;
+        }
+        .contact-info {
+          justify-content: center;
+        }
+        .hero-content h2 {
+          font-size: 2.2rem;
+        }
+        .avatar-circle {
+          width: 150px;
+          height: 150px;
+        }
+      }
+
+      @media (max-width: 500px) {
+        .section {
+          padding: 0 1.2rem;
+        }
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* typing animation */
+      .typed-cursor {
+        display: inline-block;
+        width: 4px;
+        background: var(--accent-blue);
+        margin-left: 6px;
+        animation: blink 0.8s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-container">
+        <div class="logo">
+          <h1>Hilal</h1>
+        </div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO / HOME -->
+      <section id="home" class="hero">
+        <div class="hero-container">
+          <div class="hero-content fade-in-up visible">
+            <!-- visible to avoid initial flicker -->
+            <h2>
+              Halo, saya <span class="highlight">Hilal Haekal Rahman</span>
+            </h2>
+            <div class="typing" id="typing"></div>
+            <p class="hero-desc">
+              Lulusan Sistem Informasi dengan pengalaman magang di perbankan
+              (BSI) dan instansi legal. Terbiasa dengan analisis proses bisnis,
+              verifikasi dokumen, dan akurasi data. Siap berkontribusi dalam
+              Officer Development Program Bank Mandiri untuk transformasi
+              digital.
+            </p>
+            <div class="contact-info">
+              <a href="https://wa.me/+6283141674712"
+                ><i class="fa-brands fa-whatsapp"></i> 0831 4167 4712</a
+              >
+              <a href="mailto:hilalgtg99@gmail.com"
+                ><i class="fas fa-envelope"></i> hilalgtg99@gmail.com</a
+              >
+              <a
+                href="https://linkedin.com/in/hilal-haekal-rahman011002"
+                target="_blank"
+                ><i class="fab fa-linkedin"></i> LinkedIn</a
+              >
+              <span><i class="fas fa-map-pin"></i> Kota Serang, Banten</span>
+            </div>
+          </div>
+          <div class="hero-avatar fade-in-up visible delay-1">
+            <div class="avatar-circle">
+              <img src="fotoMERAH.jpg" alt="Hilal Haekal Rahman" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE SECTION -->
+      <section id="experience" class="section">
+        <h2 class="section-title">Pengalaman Kerja</h2>
+        <div class="card-grid">
+          <!-- Bank BSI -->
+          <div class="card fade-in-up" id="exp1">
+            <h3>Bank BSI KCP Kragilan</h3>
+            <div class="subtitle">System Analyst (Magang)</div>
+            <div class="date">
+              <i class="far fa-calendar-alt"></i> Okt 2024 - Des 2024
+            </div>
+            <ul>
+              <li>
+                <i class="fas fa-check-circle"></i> Memetakan alur proses bisnis
+                & SOP untuk mendukung pengendalian internal perbankan.
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Menganalisis sistem
+                manajemen aset, berdampak pada efisiensi & akurasi operasional
+                teller.
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Menyusun panduan pengguna
+                sistem untuk konsistensi transaksi harian.
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Rekomendasi perbaikan sistem
+                demi keamanan data nasabah.
+              </li>
+            </ul>
+          </div>
+          <!-- Notaris -->
+          <div class="card fade-in-up delay-1" id="exp2">
+            <h3>Kantor Notaris Astrid Nur Mariska, S.H., M.Kn</h3>
+            <div class="subtitle">System Analyst (Magang)</div>
+            <div class="date">
+              <i class="far fa-calendar-alt"></i> Mei 2024 - Jun 2024
+            </div>
+            <ul>
+              <li>
+                <i class="fas fa-check-circle"></i> Rekapitulasi & pengolahan
+                data dokumen legal dengan Excel, mendukung akurasi data
+                operasional.
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Verifikasi detail dokumen &
+                pengelolaan arsip fisik/digital.
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Mengusulkan sistem arsip
+                digital, meningkatkan kecepatan temu kembali hingga 30%.
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Menyusun laporan
+                administrasi harian untuk pengambilan keputusan.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORGANISATIONAL EXPERIENCE (digabung di sini) -->
+      <section class="section">
+        <h2 class="section-title">Organisasi & Kepengurusan</h2>
+        <div class="card-grid">
+          <div class="card fade-in-up" id="org1">
+            <h3>Himasi (Himpunan Mahasiswa Sistem Informasi)</h3>
+            <div class="subtitle">Wakil Bendahara</div>
+            <div class="date">
+              <i class="far fa-calendar-alt"></i> Nov 2023 - Nov 2024
+            </div>
+            <ul>
+              <li>
+                <i class="fas fa-users"></i> Pencatatan keuangan & kas dengan
+                transparansi dan akurasi tinggi (zero-mistake).
+              </li>
+              <li>
+                <i class="fas fa-users"></i> Menyusun laporan keuangan berkala &
+                kelengkapan dokumen administrasi.
+              </li>
+              <li>
+                <i class="fas fa-users"></i> Perencanaan anggaran & pengendalian
+                penggunaan dana.
+              </li>
+            </ul>
+          </div>
+          <div class="card fade-in-up delay-1" id="org2">
+            <h3>Himasi (Himpunan Mahasiswa Sistem Informasi)</h3>
+            <div class="subtitle">Ketua Divisi Internal</div>
+            <div class="date">
+              <i class="far fa-calendar-alt"></i> Nov 2023 - Okt 2024
+            </div>
+            <ul>
+              <li>
+                <i class="fas fa-users"></i> Koordinasi administrasi &
+                operasional kegiatan organisasi (30+ anggota).
+              </li>
+              <li>
+                <i class="fas fa-users"></i> Menyusun laporan kegiatan &
+                dokumentasi pelaporan yang akurat.
+              </li>
+              <li>
+                <i class="fas fa-users"></i> Melatih manajemen waktu, koordinasi
+                tim, dan komunikasi.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION + ACHIEVEMENT -->
+      <section id="education" class="section">
+        <h2 class="section-title">Pendidikan</h2>
+        <div class="edu-card fade-in-up">
+          <div class="edu-main">
+            <h3>Universitas Banten Jaya</h3>
+            <div class="edu-meta">
+              <span
+                ><i class="fas fa-graduation-cap"></i> S.Kom Sistem
+                Informasi</span
+              >
+              <span><i class="fas fa-star"></i> IPK 3.80/4.00</span>
+              <span><i class="far fa-calendar"></i> 2021 - 2025</span>
+            </div>
+            <div class="achievement-badge">
+              <i class="fas fa-trophy"></i> Juara 1 Sidang Skripsi (2025)
+            </div>
+            <div class="edu-desc">
+              <p>
+                <strong>Proyek Akademik:</strong> Merancang diagram alur
+                (flowchart) dan use case untuk optimasi proses bisnis;
+                mengembangkan aplikasi web dengan fokus validasi input &
+                keamanan data.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS & CERTIFICATIONS -->
+      <section id="skills" class="section">
+        <h2 class="section-title">Keahlian & Sertifikasi</h2>
+        <div class="skills-container">
+          <!-- Soft skills -->
+          <div class="skill-category fade-in-up">
+            <h4>
+              <i class="fas fa-heart" style="color: #3b82f6"></i> Soft Skills
+            </h4>
+            <div class="skill-items">
+              <span class="skill-tag">Ketelitian & Akurasi Data</span>
+              <span class="skill-tag">Analisis Proses Bisnis</span>
+              <span class="skill-tag">Pelayanan Nasabah</span>
+              <span class="skill-tag">Manajemen Waktu</span>
+              <span class="skill-tag">Kepatuhan Prosedur</span>
+              <span class="skill-tag">Keamanan Operasional</span>
+              <span class="skill-tag">Kerja Sama Tim</span>
+            </div>
+          </div>
+          <!-- Hard skills -->
+          <div class="skill-category fade-in-up delay-1">
+            <h4><i class="fas fa-laptop-code"></i> Hard Skills</h4>
+            <div class="skill-items">
+              <span class="skill-tag"
+                >Microsoft Excel (Data Entry, Analisis, Pivot)</span
+              >
+              <span class="skill-tag">Microsoft Word & PowerPoint</span>
+              <span class="skill-tag">Manajemen Dokumen</span>
+              <span class="skill-tag">Pengarsipan Digital/Fisik</span>
+              <span class="skill-tag">Verifikasi Dokumen</span>
+              <span class="skill-tag">Analisis Sistem</span>
+            </div>
+          </div>
+          <!-- certifications & language -->
+          <div class="skill-category fade-in-up delay-2">
+            <h4><i class="fas fa-certificate"></i> Sertifikasi</h4>
+            <div class="cert-item">
+              <i class="fab fa-aws"></i> AWS – Understanding Placement Groups
+              (2025)
+            </div>
+            <div class="cert-item">
+              <i class="fas fa-table"></i> MySkill – Pivot Table in Excel (2025)
+            </div>
+            <div class="cert-item">
+              <i class="fas fa-file-excel"></i> MySkill – Microsoft Excel Basic
+              (2026)
+            </div>
+            <div style="margin-top: 1.2rem">
+              <h4
+                style="
+                  font-size: 1.2rem;
+                  border-left: 4px solid var(--accent-blue);
+                  padding-left: 0.5rem;
+                "
+              >
+                🌐 Bahasa
+              </h4>
+              <div class="skill-items" style="margin-top: 0.8rem">
+                <span class="skill-tag">Indonesia (Lancar)</span>
+                <span class="skill-tag">Inggris (TOEFL 520)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENT (additional) -->
+      <section class="section">
+        <div
+          style="
+            background: var(--deep-blue);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+          "
+        >
+          <i class="fas fa-medal" style="font-size: 3rem; color: #ffdb8e"></i>
+          <h3 style="font-size: 2rem; margin: 1rem 0">
+            Juara 1 Sidang Skripsi
+          </h3>
+          <p>Program Studi Sistem Informasi · Universitas Banten Jaya (2025)</p>
+          <p style="margin-top: 1rem; opacity: 0.9">
+            Pengakuan atas analisis sistem dan dokumentasi prosedur yang cermat.
+          </p>
+        </div>
+      </section>
+
+      <!-- contact footer-ish -->
+      <section
+        id="contact"
+        style="
+          max-width: 800px;
+          margin: 3rem auto;
+          text-align: center;
+          padding: 0 2rem;
+        "
+      >
+        <h2 class="section-title" style="display: block; text-align: center">
+          Hubungi Saya
+        </h2>
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+          "
+        >
+          <a
+            href="https://wa.me/+6283141674712"
+            style="color: var(--deep-blue); font-size: 1.2rem"
+            ><i class="fa-brands fa-whatsapp"></i> 0831 4167 4712</a
+          >
+          <a
+            href="mailto:hilalgtg99@gmail.com"
+            style="color: var(--deep-blue); font-size: 1.2rem"
+            ><i class="fas fa-envelope"></i> hilalgtg99@gmail.com</a
+          >
+          <a
+            href="https://linkedin.com/in/hilal-haekal-rahman011002"
+            style="color: var(--deep-blue); font-size: 1.2rem"
+            ><i class="fab fa-linkedin"></i> LinkedIn</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        © 2026 Hilal Haekal Rahman – Dirancang untuk Officer Development Program
+        Bank Mandiri
+      </p>
+      <p style="margin-top: 0.5rem; font-size: 0.8rem">
+        <i class="fas fa-code"></i> responsive · blue · animasi javascript
+      </p>
+    </footer>
+
+    <script>
+      // TYPING ANIMATION
+      const typingElement = document.getElementById("typing");
+      if (typingElement) {
+        const phrases = [
+          "System Analyst (Magang BSI). ",
+          "Sarjana Sistem Informasi 3.80. ",
+          "Calon ODP Bank Mandiri. ",
+          "Teliti · Akurat · Analitis. ",
+        ];
+        let i = 0;
+        let j = 0;
+        let currentPhrase = [];
+        let isDeleting = false;
+        let isEnd = false;
+
+        function loopTyping() {
+          isEnd = false;
+          if (!typingElement) return;
+          typingElement.innerHTML =
+            currentPhrase.join("") + '<span class="typed-cursor">|</span>';
+
+          if (i < phrases.length) {
+            if (!isDeleting && j <= phrases[i].length) {
+              currentPhrase.push(phrases[i][j]);
+              j++;
+            }
+
+            if (isDeleting && j <= phrases[i].length) {
+              currentPhrase.pop();
+              j--;
+            }
+
+            if (j === phrases[i].length) {
+              isEnd = true;
+              isDeleting = true;
+            }
+
+            if (isDeleting && j === 0) {
+              currentPhrase = [];
+              isDeleting = false;
+              i++;
+              if (i === phrases.length) i = 0;
+            }
+          }
+          setTimeout(loopTyping, isEnd ? 1200 : 80);
+        }
+        loopTyping();
+      }
+
+      // INTERSECTION OBSERVER (fade-in-up)
+      const faders = document.querySelectorAll(".fade-in-up");
+      const appearOptions = {
+        threshold: 0.2,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const appearOnScroll = new IntersectionObserver(function (
+        entries,
+        observer,
+      ) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        });
+      }, appearOptions);
+
+      faders.forEach((fader) => {
+        appearOnScroll.observe(fader);
+      });
+
+      // smooth scroll for nav links (optional)
+      document.querySelectorAll(".nav-links a").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href").substring(1); // remove #
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
